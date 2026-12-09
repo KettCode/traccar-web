@@ -10,11 +10,12 @@ import {
 } from '@mui/material';
 import { QRCode } from 'react-qr-code';
 import { useTranslation } from '../../common/components/LocalizationProvider';
+import { buildClientSetupLink } from './trackingSetup';
 
 const GameClientSetupDialog = ({ item, onClose }) => {
   const theme = useTheme();
   const t = useTranslation();
-  const link = item?.clientSetupLink || '';
+  const link = buildClientSetupLink(item?.trackingSetup);
 
   return (
     <Dialog open={!!item} onClose={onClose} fullWidth maxWidth="xs">

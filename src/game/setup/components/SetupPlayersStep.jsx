@@ -37,7 +37,7 @@ const SetupPlayersStep = ({ wizard }) => {
       onReload={wizard.reload}
       readonly={!wizard.editable}
       customActions={[
-        ...(item.clientSetupLink
+        ...(item.trackingSetup
           ? [
               {
                 key: 'setupLink',

@@ -89,7 +89,7 @@ const SetupPlayersPage = () => {
                   endpoint="setup/players"
                   onReload={reload}
                   customActions={[
-                    ...(item.clientSetupLink
+                    ...(item.trackingSetup
                       ? [
                           {
                             key: 'setupLink',

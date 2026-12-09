@@ -14,7 +14,7 @@ const GameRuntimePageMenu = ({ currentGame }) => {
         title={t('gameGame')}
         link={currentGame?.id ? `/game/${currentGame.id}` : '/game'}
         icon={<SportsEsportsIcon />}
-        selected={location.pathname === '/game' || /^\/game\/\d+$/.test(location.pathname)}
+        selected={location.pathname === '/game' || location.pathname.startsWith('/game/')}
       />
     </List>
   );

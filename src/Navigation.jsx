@@ -63,6 +63,7 @@ const EmulatorPage = lazy(() => import('./other/EmulatorPage'));
 const StreamPage = lazy(() => import('./other/StreamPage'));
 const AuditPage = lazy(() => import('./reports/AuditPage'));
 const GameRuntimePage = lazy(() => import('./game/runtime/GamePage'));
+const TrackingSettingsPage = lazy(() => import('./game/runtime/TrackingSettingsPage'));
 const SetupGamesPage = lazy(() => import('./game/setup/SetupGamesPage'));
 const SetupPlayersPage = lazy(() => import('./game/setup/SetupPlayersPage'));
 const SetupGeofencesPage = lazy(() => import('./game/setup/SetupGeofencesPage'));
@@ -177,6 +178,7 @@ const Navigation = () => {
           <Route path="game/:gameId" element={<GameRuntimePage />} />
 
           <Route path="settings">
+            <Route path="tracking" element={<TrackingSettingsPage />} />
             <Route path=":type/:id/share" element={<SharePage />} />
             <Route path="accumulators/:deviceId" element={<AccumulatorsPage />} />
             <Route path="announcement" element={<AnnouncementPage />} />

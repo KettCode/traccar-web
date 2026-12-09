@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   Alert,
   Avatar,
@@ -8,6 +7,7 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  IconButton,
   Stack,
   Typography,
   useMediaQuery,
@@ -16,16 +16,16 @@ import {
 import { alpha } from '@mui/material/styles';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import PersonIcon from '@mui/icons-material/Person';
-import QrCodeIcon from '@mui/icons-material/QrCode';
-import GameClientSetupDialog from '../../common/GameClientSetupDialog';
+import SettingsIcon from '@mui/icons-material/Settings';
+import { useNavigate } from 'react-router-dom';
 import GameStatusChip from '../../common/GameStatusChip';
 import GameMemberChips from './GameMemberChips';
 import { roleAvatarColor, roleIcon } from './gameRuntimeUi';
 
 const GameRuntimeUserSheet = ({ open, currentGame, user, socket, onClose, onLogout, t }) => {
+  const navigate = useNavigate();
   const theme = useTheme();
   const mobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const [clientSetupOpen, setClientSetupOpen] = useState(false);
   const member = currentGame
     ? {
         role: currentGame.memberRole,
@@ -35,9 +35,11 @@ const GameRuntimeUserSheet = ({ open, currentGame, user, socket, onClose, onLogo
   const displayName = currentGame?.memberDisplayName || user?.name || user?.email || '-';
   const accountName = user?.name || user?.email;
   const accountDetail = user?.email && user.email !== accountName ? user.email : null;
-  const clientSetupItem = currentGame?.clientSetupLink
-    ? { clientSetupLink: currentGame.clientSetupLink }
-    : null;
+
+  const openTrackingSettings = () => {
+    onClose();
+    navigate('/settings/tracking');
+  };
 
   return (
     <>
@@ -63,17 +65,31 @@ const GameRuntimeUserSheet = ({ open, currentGame, user, socket, onClose, onLogo
       >
         <DialogTitle sx={{ pb: 1 }}>
           <Stack direction="row" spacing={1.5} alignItems="center">
-            <Avatar
-              sx={{ bgcolor: roleAvatarColor(currentGame?.memberRole), width: 52, height: 52 }}
+            <Stack
+              direction="row"
+              spacing={1.5}
+              alignItems="center"
+              sx={{ minWidth: 0, flexGrow: 1 }}
             >
-              {roleIcon(currentGame?.memberRole)}
-            </Avatar>
-            <Box sx={{ minWidth: 0 }}>
-              <Typography variant="h6" noWrap>
-                {displayName}
-              </Typography>
-              {member && <GameMemberChips member={member} t={t} sx={{ mt: 0.25 }} />}
-            </Box>
+              <Avatar
+                sx={{ bgcolor: roleAvatarColor(currentGame?.memberRole), width: 52, height: 52 }}
+              >
+                {roleIcon(currentGame?.memberRole)}
+              </Avatar>
+              <Box sx={{ minWidth: 0 }}>
+                <Typography variant="h6" noWrap>
+                  {displayName}
+                </Typography>
+                {member && <GameMemberChips member={member} t={t} sx={{ mt: 0.25 }} />}
+              </Box>
+            </Stack>
+            <IconButton
+              title={t('settingsTitle')}
+              aria-label={t('settingsTitle')}
+              onClick={openTrackingSettings}
+            >
+              <SettingsIcon />
+            </IconButton>
           </Stack>
         </DialogTitle>
 
@@ -145,16 +161,6 @@ const GameRuntimeUserSheet = ({ open, currentGame, user, socket, onClose, onLogo
               </Box>
             )}
 
-            {clientSetupItem && (
-              <Button
-                variant="outlined"
-                startIcon={<QrCodeIcon />}
-                onClick={() => setClientSetupOpen(true)}
-              >
-                {t('gameClientSetup')}
-              </Button>
-            )}
-
             {socket === false && <Alert severity="warning">{t('gameConnectionLost')}</Alert>}
           </Stack>
         </DialogContent>
@@ -164,10 +170,6 @@ const GameRuntimeUserSheet = ({ open, currentGame, user, socket, onClose, onLogo
           </Button>
         </DialogActions>
       </Dialog>
-      <GameClientSetupDialog
-        item={clientSetupOpen ? clientSetupItem : null}
-        onClose={() => setClientSetupOpen(false)}
-      />
     </>
   );
 };

@@ -8,12 +8,23 @@ import fetchOrThrow from '../util/fetchOrThrow';
 export const nativeEnvironment =
   window.appInterface || (window.webkit && window.webkit.messageHandlers.appInterface);
 
+export const nativeApplication = nativeEnvironment
+  ? window.appInterface?.application || 'traccar'
+  : null;
+
 export const nativePostMessage = (message) => {
   if (window.webkit && window.webkit.messageHandlers.appInterface) {
     window.webkit.messageHandlers.appInterface.postMessage(message);
   } else if (window.appInterface) {
     window.appInterface.postMessage(message);
   }
+};
+
+export const nativeRequest = (message) => {
+  if (window.appInterface?.request) {
+    return window.appInterface.request(message);
+  }
+  return Promise.reject(new Error('Native request bridge is unavailable'));
 };
 
 export const generateLoginToken = async () => {
