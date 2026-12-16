@@ -20,7 +20,6 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import { useNavigate } from 'react-router-dom';
 import GameStatusChip from '../../common/GameStatusChip';
 import GameMemberChips from './GameMemberChips';
-import { roleAvatarColor, roleIcon } from './gameRuntimeUi';
 
 const GameRuntimeUserSheet = ({ open, currentGame, user, socket, onClose, onLogout, t }) => {
   const navigate = useNavigate();
@@ -32,8 +31,7 @@ const GameRuntimeUserSheet = ({ open, currentGame, user, socket, onClose, onLogo
         status: currentGame.memberStatus,
       }
     : null;
-  const displayName = currentGame?.memberDisplayName || user?.name || user?.email || '-';
-  const accountName = user?.name || user?.email;
+  const accountName = user?.name || user?.email || '-';
   const accountDetail = user?.email && user.email !== accountName ? user.email : null;
 
   const openTrackingSettings = () => {
@@ -64,7 +62,7 @@ const GameRuntimeUserSheet = ({ open, currentGame, user, socket, onClose, onLogo
         }}
       >
         <DialogTitle sx={{ pb: 1 }}>
-          <Stack direction="row" spacing={1.5} alignItems="center">
+          <Stack direction="row" spacing={1.5} alignItems="flex-start">
             <Stack
               direction="row"
               spacing={1.5}
@@ -72,15 +70,29 @@ const GameRuntimeUserSheet = ({ open, currentGame, user, socket, onClose, onLogo
               sx={{ minWidth: 0, flexGrow: 1 }}
             >
               <Avatar
-                sx={{ bgcolor: roleAvatarColor(currentGame?.memberRole), width: 52, height: 52 }}
+                sx={{
+                  width: 48,
+                  height: 48,
+                  bgcolor: alpha(theme.palette.primary.main, 0.1),
+                  color: theme.palette.primary.main,
+                }}
               >
-                {roleIcon(currentGame?.memberRole)}
+                <PersonIcon />
               </Avatar>
               <Box sx={{ minWidth: 0 }}>
-                <Typography variant="h6" noWrap>
-                  {displayName}
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1.3 }} noWrap>
+                  {accountName}
                 </Typography>
-                {member && <GameMemberChips member={member} t={t} sx={{ mt: 0.25 }} />}
+                {accountDetail && (
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{ display: 'block', mt: 0.25, lineHeight: 1.2 }}
+                    noWrap
+                  >
+                    {accountDetail}
+                  </Typography>
+                )}
               </Box>
             </Stack>
             <IconButton
@@ -117,47 +129,7 @@ const GameRuntimeUserSheet = ({ open, currentGame, user, socket, onClose, onLogo
                   </Typography>
                   <GameStatusChip status={currentGame.status} />
                 </Stack>
-              </Box>
-            )}
-
-            {accountName && (
-              <Box
-                sx={(theme) => ({
-                  p: 1.25,
-                  borderRadius: 3,
-                  bgcolor: theme.palette.background.default,
-                  border: `1px solid ${theme.palette.divider}`,
-                })}
-              >
-                <Stack direction="row" spacing={1.25} alignItems="center">
-                  <Box
-                    sx={(theme) => ({
-                      width: 34,
-                      height: 34,
-                      borderRadius: 2,
-                      display: 'grid',
-                      placeItems: 'center',
-                      color: theme.palette.primary.main,
-                      bgcolor: alpha(theme.palette.primary.main, 0.1),
-                      flexShrink: 0,
-                    })}
-                  >
-                    <PersonIcon fontSize="small" />
-                  </Box>
-                  <Box sx={{ minWidth: 0 }}>
-                    <Typography variant="caption" color="text.secondary">
-                      {t('gameProfileAccount')}
-                    </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>
-                      {accountName}
-                    </Typography>
-                    {accountDetail && (
-                      <Typography variant="caption" color="text.secondary" noWrap>
-                        {accountDetail}
-                      </Typography>
-                    )}
-                  </Box>
-                </Stack>
+                {member && <GameMemberChips member={member} t={t} sx={{ mt: 1 }} />}
               </Box>
             )}
 
